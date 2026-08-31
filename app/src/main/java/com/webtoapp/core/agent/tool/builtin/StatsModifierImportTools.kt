@@ -120,7 +120,7 @@ class CloneAppTool : Tool {
         val config = AppModifyConfig(originalApp = info, newAppName = newName.ifBlank { info.appName })
         val cloner = AppCloner(ctx.androidContext)
         return when (val result = cloner.cloneAndInstall(config)) {
-            is AppModifyResult.CloneSuccess -> ToolResult.ok("Clone built and installer launched: ${result.apkPath}")
+            is AppModifyResult.CloneSuccess -> ToolResult.ok("Clone built and installer launched: ${result.apkPath} (package ${result.packageName}, label ${result.appName})")
             is AppModifyResult.Error -> ToolResult.error("CloneApp failed: ${result.message}")
             else -> ToolResult.ok("Clone result: $result")
         }

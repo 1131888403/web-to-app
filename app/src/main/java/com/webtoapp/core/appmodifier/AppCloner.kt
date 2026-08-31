@@ -331,7 +331,11 @@ class AppCloner(private val context: Context) {
             }
 
             safeProgress(100, "Done")
-            AppModifyResult.CloneSuccess(signedApk.absolutePath)
+            AppModifyResult.CloneSuccess(
+                apkPath = signedApk.absolutePath,
+                packageName = newPackageName,
+                appName = config.newAppName
+            )
 
         } catch (e: Exception) {
             AppLogger.e("AppCloner", "Cloning failed", e)

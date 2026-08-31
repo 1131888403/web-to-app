@@ -551,7 +551,7 @@ fun AppModifyFullScreen(
                         onBack()
                     }
                     is AppModifyResult.CloneSuccess -> {
-                        snackbarHostState.showSnackbar(Strings.cloneSuccess)
+                        snackbarHostState.showSnackbar("${Strings.cloneSuccess}\n${result.packageName}")
                         onBack()
                     }
                     is AppModifyResult.Error -> {

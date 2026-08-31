@@ -53,7 +53,11 @@ sealed class AppModifyResult {
 
     data object ShortcutSuccess : AppModifyResult()
 
-    data class CloneSuccess(val apkPath: String) : AppModifyResult()
+    data class CloneSuccess(
+        val apkPath: String,
+        val packageName: String,
+        val appName: String
+    ) : AppModifyResult()
 
     data class Error(val message: String) : AppModifyResult()
 }
